@@ -9,8 +9,8 @@ notes describe the removed remote-serving and peer-sharing system.
 
 ## Installation
 
-Use a native archive from [Releases](https://github.com/corbet-libs/cfetch/releases),
-or `nix run github:corbet-libs/cfetch` (`.#cfetch` when building this checkout).
+Use a native archive from the [releases](https://git.corbet.ch/corbet-fsl/cfetch/releases) of this repository,
+or `nix run git+https://git.corbet.ch/corbet-fsl/cfetch` (`.#cfetch` when building this checkout).
 Linux, Apple Silicon and Windows CPU packages include the embedding engine.
 Intel Mac packages currently provide lexical and graph retrieval: upstream
 ONNX Runtime does not publish that target. Model weights remain a separate,
