@@ -5,6 +5,6 @@ title: "cfetch"
 authors:
   - family-names: "Corbet"
     given-names: "Julian"
-repository-code: "https://github.com/corbet-labs/cfetch"
-url: "https://github.com/corbet-labs/cfetch"
+repository-code: "https://git.corbet.ch/corbet-fsl/cfetch"
+url: "https://git.corbet.ch/corbet-fsl/cfetch"
 license: "FSL-1.1-ALv2"

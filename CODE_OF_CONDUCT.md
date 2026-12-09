@@ -25,9 +25,9 @@ the project.
 
 ## Reporting and enforcement
 
-Report conduct concerns confidentially through the repository's
-[private reporting form](https://github.com/corbet-labs/cfetch/security/advisories/new)
-and prefix the title with `[conduct]`. Do not expose private evidence in a public
+Report conduct concerns confidentially by direct message on the maintainer's
+[LinkedIn profile](https://www.linkedin.com/in/julian-corbet)
+and start the message with `[conduct]`. Do not expose private evidence in a public
 issue. If a report concerns the sole maintainer, use
 [GitHub's abuse-reporting process](https://support.github.com/contact/report-abuse).
 

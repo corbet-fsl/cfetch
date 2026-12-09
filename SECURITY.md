@@ -16,8 +16,8 @@ fixed.
 
 ## Reporting a vulnerability
 
-Use GitHub's
-[private vulnerability reporting](https://github.com/corbet-labs/cfetch/security/advisories/new).
+Send a private report as a direct message on the maintainer's
+[LinkedIn profile](https://www.linkedin.com/in/julian-corbet).
 Do not open a public issue for a suspected vulnerability.
 
 Include, when possible:
