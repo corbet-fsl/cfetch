@@ -17,7 +17,7 @@ from scripts import release as r
 class ReleaseTests(unittest.TestCase):
     def require_publisher_archive(self):
         # The shared ccid publisher archive came from the retired Crow/GitHub release route (CI_TOOL_ARCHIVE); Forgejo
-        # Actions supplies none, and releases go through the srv release flow (infra hosts/nixnas-release-publish.nix).
+        # Actions supplies none, and releases go through the release flow of the release host.
         if not self.tool_environment:
             self.skipTest("no ccid publisher archive supplied (CI_TOOL_ARCHIVE or CFETCH_PUBLISHER_ARCHIVE): the retired release route")
 
