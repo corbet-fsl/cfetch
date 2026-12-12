@@ -37,12 +37,18 @@ for path in $tool_paths; do PATH="$path/bin:$PATH"; done
 policy_lock="$PWD/experiments/embedding-profile/requirements-lock.txt"
 policy_venv="$state/policy-venv"
 policy_lock_sha=$(sha256sum "$policy_lock" | cut -d' ' -f1)
-if [[ ! -f "$policy_venv.lock-sha" || $(cat "$policy_venv.lock-sha") != "$policy_lock_sha" ]]; then
+# The lock revision alone does not prove the environment: a venv whose packages
+# were lost kept its marker and every later run tested against an empty
+# environment (pip freeze empty, ModuleNotFoundError). So the marker also holds
+# the installed set as pip reports it, and any difference reinstalls.
+policy_installed() { { "$policy_venv/bin/python" -m pip freeze --exclude-editable 2> /dev/null || true; } | LC_ALL=C sort | sha256sum | cut -d' ' -f1; }
+policy_marker() { printf '%s %s' "$policy_lock_sha" "$(policy_installed)"; }
+if [[ ! -f "$policy_venv.lock-sha" || $(cat "$policy_venv.lock-sha") != "$(policy_marker)" ]]; then
   rm -rf "$policy_venv"
   policy_seed=$(nix build --no-link --print-out-paths "$tool_source#python312")
   "$policy_seed/bin/python3" -m venv "$policy_venv"
   "$policy_venv/bin/python" -m pip install --require-hashes -r "$policy_lock"
-  printf '%s' "$policy_lock_sha" > "$policy_venv.lock-sha"
+  policy_marker > "$policy_venv.lock-sha"
 fi
 export CFETCH_POLICY_PYTHON="$policy_venv/bin/python"
 export PROTO_HOME="$toolchains/proto" RUSTUP_HOME="$toolchains/rustup"
