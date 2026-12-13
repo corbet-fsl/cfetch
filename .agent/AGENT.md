@@ -22,7 +22,7 @@
   the graph `ckgg`, keyword search `ckgk`, vectors `ckgv` (queues `ckgq`,
   repository sync and importers `ckgx`). Not moved or relicensed yet; until
   then this repository stays as it is. Table: `corbet-design/cdsn`
-  `families/ckg.md`; plan: brain `todo/backlog/ckg-family/STATUS.md`.
+  `families/ckg.md`; plan: brain `knowledge/yard/FAMILY.md`.
 - INDEXES ARE NEVER A FACT OF RECORD. Deleting any index must lose nothing.
 - CLEAN-ROOM RULE (load-bearing): this project implements mechanisms described in
   the private dossiers. Never port, translate, or paraphrase source code from
